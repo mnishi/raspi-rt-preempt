@@ -6,41 +6,13 @@ See also https://www.raspberrypi.org/documentation/linux/kernel/building.md .
 
 ## Initial checkout
 
-Clone the project, then initialize the submodules needed for the build. The
-command names each required submodule explicitly so it does not fetch the
-unused `tools` submodule. The parent repository records the firmware
-submodule commits, so no separate checkout commands are needed.
+Clone the project, then initialize the submodules needed for the build. The parent repository records the firmware submodule commits, so no separate checkout commands are needed.
 
 ```sh
 git clone https://github.com/evdrvn/raspi-rt-preempt.git
 cd raspi-rt-preempt
 git submodule update --init --recursive \
     linux firmware-nonfree bluez-firmware wireless-regdb
-```
-
-### Remove the unused `tools` submodule from an existing checkout
-
-The build uses the Ubuntu cross-compiler, so the bundled `tools` submodule is
-not needed. From the project root, remove it with:
-
-```sh
-git rm -f -- tools
-rm -rf .git/modules/tools
-```
-
-These commands discard local changes in `tools`, remove its working tree and
-stage the `.gitmodules` and submodule-reference changes. Commit those changes
-in the parent repository to make the removal permanent for other clones.
-
-If `.git/modules/tools` was removed before `git rm` completed and Git reports
-that `tools/../.git/modules/tools` is missing, remove the broken working tree
-and index entry directly:
-
-```sh
-rm -rf -- tools
-git update-index --force-remove -- tools
-git config -f .gitmodules --remove-section submodule.tools
-git add .gitmodules
 ```
 
 ## Build dependencies on Ubuntu
